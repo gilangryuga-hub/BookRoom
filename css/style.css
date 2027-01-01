@@ -1,11 +1,11 @@
 :root {
-  --bg: #0b0b1a;
-  --surface: #101426;
-  --accent: #4a6ee0;
-  --danger: #d9262c;
-  --star: #f5c518;
-  --muted: rgba(255, 255, 255, 0.65);
-  --line: rgba(255, 255, 255, 0.14);
+  --bg: #0f1117;
+  --surface: #171b26;
+  --accent: #e09f3e;        /* emas hangat / rak buku */
+  --danger: #c85a32;        /* terakota / sampul klasik */
+  --star: #f2c94c;
+  --muted: rgba(245, 242, 235, 0.66);
+  --line: rgba(245, 242, 235, 0.14);
   --pad: clamp(16px, 4vw, 72px);
 }
 
@@ -20,8 +20,8 @@ html {
 }
 
 body {
-  background: var(--bg);
-  color: #fff;
+  background: radial-gradient(circle at 15% 0%, #1d2233 0%, var(--bg) 52%);
+  color: #f5f2eb;
   font-family: Sora, sans-serif;
   overflow-x: hidden;
 }
@@ -31,6 +31,7 @@ h2,
 h3,
 .logo {
   font-family: Outfit, sans-serif;
+  letter-spacing: -0.015em;
 }
 
 button,
@@ -58,15 +59,16 @@ button {
   z-index: 5;
   display: flex;
   align-items: center;
-  gap: 36px;
-  padding: 32px var(--pad);
+  gap: 32px;
+  padding: 24px var(--pad);
+  background: linear-gradient(180deg, rgba(15, 17, 23, 0.88), rgba(15, 17, 23, 0));
 }
 
 .logo {
-  font-size: 2rem;
+  font-size: 1.9rem;
   font-weight: 700;
   text-decoration: none;
-  color: #fff;
+  color: #f5f2eb;
 }
 
 .logo span {
@@ -75,16 +77,17 @@ button {
 
 .menu {
   display: flex;
-  gap: 30px;
+  gap: 26px;
   margin-right: auto;
 }
 
 .menu a {
-  color: #fff;
+  color: #f5f2eb;
   text-decoration: none;
   font-weight: 600;
   padding-bottom: 6px;
   border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
 }
 
 .menu a:hover,
@@ -95,10 +98,11 @@ button {
 
 .search {
   display: flex;
-  width: min(420px, 100%);
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 999px;
-  background: rgba(20, 24, 44, 0.55);
+  width: min(400px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(23, 27, 38, 0.82);
+  backdrop-filter: blur(8px);
 }
 
 .search input {
@@ -107,22 +111,24 @@ button {
   background: none;
   border: 0;
   outline: 0;
-  padding: 13px 22px;
+  padding: 12px 18px;
 }
 
 .search button {
-  padding: 0 20px;
+  padding: 0 18px;
   font-weight: 600;
+  color: var(--accent);
 }
 
 /* Hero */
 .hero {
   position: relative;
-  min-height: 470px;
+  min-height: 460px;
   display: flex;
   align-items: center;
-  padding: 108px calc(var(--pad) + 48px) 28px;
+  padding: 112px calc(var(--pad) + 48px) 32px;
   overflow: hidden;
+  border-bottom: 1px solid var(--line);
 }
 
 .hero-bg {
@@ -130,7 +136,7 @@ button {
   inset: -40px;
   background-size: cover;
   background-position: center;
-  filter: blur(28px) brightness(0.5);
+  filter: blur(30px) saturate(0.75) brightness(0.42);
   transition: background 0.6s;
 }
 
@@ -138,7 +144,7 @@ button {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 60%, var(--bg));
+  background: linear-gradient(90deg, rgba(15, 17, 23, 0.88) 0%, rgba(15, 17, 23, 0.45) 60%, var(--bg) 100%);
 }
 
 .hero-body {
@@ -152,16 +158,17 @@ button {
 }
 
 .hero-info {
-  max-width: 780px;
+  max-width: 760px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 4.2vw, 3.3rem);
-  line-height: 1.1;
+  font-size: clamp(2rem, 4.1vw, 3.2rem);
+  line-height: 1.12;
 }
 
 .meta {
   margin: 10px 0 12px;
+  color: var(--muted);
 }
 
 .meta b {
@@ -169,10 +176,10 @@ button {
 }
 
 .desc {
-  max-width: 600px;
+  max-width: 590px;
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.7;
+  color: rgba(245, 242, 235, 0.86);
+  line-height: 1.72;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -182,18 +189,25 @@ button {
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
   margin-top: 20px;
 }
 
 .btn {
-  padding: 15px 30px;
-  border-radius: 10px;
+  padding: 13px 24px;
+  border-radius: 6px;
   font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--line);
   text-decoration: none;
-  color: #fff;
+  color: #f5f2eb;
+  background: rgba(255, 255, 255, 0.04);
   display: inline-block;
+  transition: transform 0.15s, border-color 0.2s, background 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--accent);
 }
 
 .btn.red {
@@ -204,67 +218,90 @@ button {
 .btn.on {
   background: var(--accent);
   border-color: var(--accent);
+  color: #141418;
 }
 
 .hero .cover {
   width: 210px;
   flex: none;
-  box-shadow: 0 24px 50px #000a;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65);
 }
 
 .arrow {
   position: absolute;
   z-index: 3;
-  top: 52%;
-  font-size: 2.2rem;
-  padding: 10px;
+  top: 53%;
+  font-size: 1.8rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: rgba(15, 17, 23, 0.72);
 }
 
 .prev {
-  left: 12px;
+  left: 14px;
 }
 
 .next {
-  right: 12px;
+  right: 14px;
 }
 
 /* Sections & Cards */
 section.block {
-  padding: 14px var(--pad) 20px;
+  padding: 18px var(--pad) 22px;
 }
 
 .block h2 {
   text-transform: uppercase;
   margin-bottom: 14px;
-  font-size: 1.45rem;
+  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.block h2::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 .chips {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   overflow-x: auto;
   padding-bottom: 8px;
 }
 
 .chip {
   flex: none;
-  padding: 11px 20px;
+  padding: 10px 18px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--muted);
+  transition: 0.2s;
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: #f5f2eb;
 }
 
 .chip.on {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: #141418;
+  font-weight: 600;
 }
 
 .row {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 200px;
-  gap: 24px;
+  gap: 22px;
   overflow-x: auto;
   padding-bottom: 12px;
 }
@@ -272,7 +309,7 @@ section.block {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 24px;
+  gap: 22px;
 }
 
 .card {
@@ -284,8 +321,9 @@ section.block {
 .cover {
   position: relative;
   aspect-ratio: 2 / 3;
-  border-radius: 12px;
+  border-radius: 6px 14px 14px 6px;
   border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -294,8 +332,8 @@ section.block {
   padding: 14px;
   font-family: Outfit, sans-serif;
   font-weight: 700;
-  font-size: 1.2rem;
-  transition: 0.2s;
+  font-size: 1.15rem;
+  transition: transform 0.2s, border-color 0.2s;
 }
 
 .cover img {
@@ -307,23 +345,26 @@ section.block {
 }
 
 .card:hover .cover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
   border-color: var(--accent);
 }
 
 .badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  background: var(--danger);
-  padding: 6px 12px;
-  border-radius: 8px;
+  top: 10px;
+  left: 10px;
+  background: #141418;
+  color: var(--accent);
+  border: 1px solid rgba(224, 159, 62, 0.45);
+  padding: 5px 10px;
+  border-radius: 6px;
   font-weight: 700;
+  font-size: 0.82rem;
   z-index: 1;
 }
 
 .card h3 {
-  font-size: 1rem;
+  font-size: 0.98rem;
   margin-top: 10px;
   white-space: nowrap;
   overflow: hidden;
@@ -331,7 +372,7 @@ section.block {
 }
 
 .card p {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -350,14 +391,15 @@ dialog {
   width: min(620px, 94vw);
   max-height: 88vh;
   background: var(--surface);
-  color: #fff;
+  color: #f5f2eb;
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 14px;
   padding: 28px;
 }
 
 dialog::backdrop {
-  background: #000b;
+  background: rgba(8, 10, 15, 0.78);
+  backdrop-filter: blur(4px);
 }
 
 dialog textarea,
@@ -379,6 +421,7 @@ footer {
   padding: 40px var(--pad);
   color: var(--muted);
   text-align: center;
+  border-top: 1px solid var(--line);
 }
 
 /* Layout Perpustakaan & Favorit */
@@ -386,7 +429,7 @@ footer {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 32px;
-  padding: 150px 0 0 var(--pad);
+  padding: 146px 0 0 var(--pad);
   min-height: 90vh;
 }
 
@@ -396,38 +439,43 @@ footer {
 }
 
 .sidebar {
-  text-align: center;
-  padding-top: 24px;
+  text-align: left;
+  padding-top: 16px;
 }
 
 .sidebar h3 {
-  font-size: 1.6rem;
-  font-weight: 500;
-  margin-bottom: 20px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--accent);
 }
 
 .sidebar .chip {
   display: block;
   width: 100%;
   border: 0;
-  padding: 13px;
-  color: #fff;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  padding: 13px 10px;
+  text-align: left;
+  color: #f5f2eb;
 }
 
 .sidebar .chip.on {
-  border-radius: 10px;
+  border-radius: 8px;
+  border-bottom-color: transparent;
 }
 
 .panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-right: 0;
-  border-radius: 22px 0 0 0;
-  padding: 24px var(--pad) 40px 22px;
+  border-radius: 18px 0 0 0;
+  padding: 24px var(--pad) 40px 24px;
 }
 
 .panel h1 {
-  font-size: 2.4rem;
+  font-size: 2.2rem;
   margin-bottom: 18px;
 }
 
@@ -437,7 +485,7 @@ footer {
   padding: 64px 24px;
   text-align: center;
   border: 1px dashed var(--line);
-  border-radius: 24px;
+  border-radius: 16px;
 }
 
 .empty p {
@@ -449,7 +497,7 @@ footer {
 @media (max-width: 900px) {
   .navbar {
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 14px;
     padding-top: 18px;
   }
 
@@ -466,7 +514,7 @@ footer {
 
   .hero {
     min-height: auto;
-    padding: 200px var(--pad) 24px;
+    padding: 196px var(--pad) 24px;
   }
 
   .hero .cover {
@@ -480,7 +528,7 @@ footer {
   .layout,
   .layout.single {
     grid-template-columns: 1fr;
-    padding: 220px 0 0 16px;
+    padding: 210px 0 0 16px;
     gap: 16px;
   }
 
@@ -501,8 +549,8 @@ footer {
   .sidebar .chip {
     width: auto;
     border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 10px 18px;
+    border-radius: 8px;
+    padding: 10px 16px;
   }
 }
 
@@ -517,8 +565,8 @@ footer {
   bottom: 10px;
   z-index: 2;
   padding: 4px 8px;
-  border-radius: 999px;
-  background: rgba(11, 11, 26, 0.82);
+  border-radius: 6px;
+  background: rgba(15, 17, 23, 0.88);
   font-size: 0.78rem;
 }
 
@@ -534,17 +582,17 @@ footer {
   z-index: 2;
   width: 34px;
   height: 34px;
-  border-radius: 999px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  background: rgba(11, 11, 26, 0.82);
+  background: rgba(15, 17, 23, 0.88);
 }
 
 .mark svg {
   width: 18px;
   height: 18px;
   fill: none;
-  stroke: #fff;
+  stroke: #f5f2eb;
   stroke-width: 2;
 }
 
