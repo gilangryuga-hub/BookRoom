@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perpustakaan - BookRoom</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo">Book<span>Room</span></a>
+  <nav class="menu"><a href="index.html">Beranda</a><a href="perpustakaan.html" class="active">Perpustakaan</a><a href="favorit.html">Favorit Saya</a></nav>
+  <form class="search" id="search"><input id="q" placeholder="Cari judul atau penulis..." aria-label="Cari buku"><button>Cari</button></form>
+</header>
+<main class="layout">
+  <aside class="sidebar"><h3>Genre</h3><div id="chips" class="side"></div></aside>
+  <section class="panel"><h1 id="title">Semua Buku</h1><p class="note" id="status"></p><div class="grid" id="grid"></div></section>
+</main>
+<footer>BookRoom · Pembelian buku diarahkan ke toko resmi.</footer>
+<dialog id="modal"></dialog>
+<script src="javascript/config.js"></script>
+<script src="javascript/app.js"></script>
+</body>
+</html>

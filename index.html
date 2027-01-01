@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BookRoom</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo">Book<span>Room</span></a>
+  <nav class="menu"><a href="index.html" class="active">Beranda</a><a href="perpustakaan.html">Perpustakaan</a><a href="favorit.html">Favorit Saya</a></nav>
+  <form class="search" id="search"><input id="q" placeholder="Cari judul atau penulis..." aria-label="Cari buku"><button>Cari</button></form>
+</header>
+<section class="hero">
+  <div class="hero-bg" id="bg"></div>
+  <button class="arrow prev" id="prev" aria-label="Sebelumnya">←</button>
+  <div class="hero-body" id="hero"></div>
+  <button class="arrow next" id="next" aria-label="Berikutnya">→</button>
+</section>
+
+<section class="block"><div class="chips" id="chips"></div></section>
+<section class="block"><h2>Top 10 Minggu Ini</h2><div class="row" id="top"></div></section>
+<section class="block"><h2 class="plain">Buku Populer</h2><p class="note" id="popularStatus"></p><div class="grid" id="popular"></div></section>
+<footer>BookRoom · Pembelian buku diarahkan ke toko resmi.</footer>
+<dialog id="modal"></dialog>
+<script src="javascript/config.js"></script>
+<script src="javascript/covers.js"></script> <!-- jika dipisah -->
+<script src="javascript/app.js"></script>
+</body>
+</html>

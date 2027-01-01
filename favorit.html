@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Favorit Saya - BookRoom</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <a href="index.html" class="logo">Book<span>Room</span></a>
+  <nav class="menu"><a href="index.html">Beranda</a><a href="perpustakaan.html">Perpustakaan</a><a href="favorit.html" class="active">Favorit Saya</a></nav>
+  <form class="search" id="search"><input id="q" placeholder="Cari judul atau penulis..." aria-label="Cari buku"><button>Cari</button></form>
+</header>
+<main class="layout single">
+  <section class="panel"><h1>Favorit Saya</h1>
+    <div class="empty" id="empty"><h3>Belum Ada Buku Favorit</h3><p>Simpan buku yang kamu suka supaya muncul di sini.</p><a class="btn on" href="perpustakaan.html">Jelajahi Perpustakaan</a></div>
+    <div class="grid" id="favGrid"></div>
+  </section>
+</main>
+<footer>BookRoom · Pembelian buku diarahkan ke toko resmi.</footer>
+<dialog id="modal"></dialog>
+<script src="javascript/config.js"></script>
+<script src="javascript/app.js"></script>
+</body>
+</html>
